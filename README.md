@@ -51,13 +51,47 @@ The full form of an ARM is an advanced reduced instruction set computer (RISC) m
 
 
 ## STM 32 CUBE PROGRAM :
-
+```
+#include "main.h"
+#include "stdbool.h"
+bool button;
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  
+  while (1)
+  {
+button=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_13);
+if (button==0)
+{
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+HAL_Delay(3000);
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+HAL_Delay(3000);
+else
+{
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+}
+}
+}
+```
 
 
 ## Output  :
- 
-## layout of the circuit 
- 
+
+<img width="1280" height="1280" alt="WhatsApp Image 2026-11-30 at 9 17 46 PM" src="https://github.com/user-attachments/assets/cf71f405-aa89-4d5e-b5df-b3113fd5d47d" />
+<img width="1280" height="1280" alt="WhatsApp Image 2026-11-30 at 9 17 45 PM" src="https://github.com/user-attachments/assets/78eb5a86-4c75-45ca-a20d-17431beec157" />
+<img width="1280" height="1280" alt="WhatsApp Image 2026-11-30 at 9 17 45 PM (1)" src="https://github.com/user-attachments/assets/042d4c49-c474-45b9-8e54-e7a7c011fe31" />
+<img width="1280" height="1280" alt="WhatsApp Image 2026-11-30 at 9 17 43 PM" src="https://github.com/user-attachments/assets/471fd999-aa01-4dd2-bda8-35f184f1f173" />
+
+
+
+
+
  
 ## Result :
 Interfacing a digital Input (Pushbutton ) with ARM microcontroller based IOT development is executed and the results are verified.
